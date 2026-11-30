@@ -738,7 +738,7 @@ export default function Contact() {
             </div>
 
             <a
-              href="https://github.com"
+              href="https://github.com/mdatiqurrahman575"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 transition-all"
@@ -751,7 +751,7 @@ export default function Contact() {
                   GitHub Profile
                 </p>
                 <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                  https://github.com/mdatiqurrahman575
+                  https://github.com
                 </p>
               </div>
             </a>
