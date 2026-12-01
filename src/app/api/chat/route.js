@@ -1,16 +1,22 @@
 import { NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
 export async function POST(request) {
   try {
+    if (!process.env.GEMINI_API_KEY) {
+      return NextResponse.json(
+        { reply: "Error: GEMINI_API_KEY is missing in .env.local or Vercel!" },
+        { status: 500 }
+      );
+    }
+
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const { message } = await request.json();
 
     if (!message) {
       return NextResponse.json(
         { reply: "Please type a message." },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
@@ -34,8 +40,10 @@ export async function POST(request) {
   } catch (error) {
     console.error("Gemini AI Error:", error);
     return NextResponse.json(
-      { reply: "Sorry, I am having trouble connecting right now." },
-      { status: 500 },
+      {
+        reply: error?.message || "Sorry, I am having trouble connecting right now.",
+      },
+      { status: 500 }
     );
   }
 }
