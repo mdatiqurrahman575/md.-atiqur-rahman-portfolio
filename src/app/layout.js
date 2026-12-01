@@ -1,3 +1,4 @@
+import AiChatbot from "@/components/AiChatbot";
 import "./globals.css";
 
 export const metadata = {
@@ -11,6 +12,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className="dark">
       <body className="bg-white text-slate-900 dark:bg-slate-950 dark:text-white antialiased transition-colors">
         {children}
+        <AiChatbot />
       </body>
     </html>
   );
