@@ -21,7 +21,7 @@ export async function POST(request) {
     }
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.8-flash",
       contents: message,
       config: {
         systemInstruction: `You are the friendly AI Assistant for Md. Atiqur Rahman's portfolio website. 
